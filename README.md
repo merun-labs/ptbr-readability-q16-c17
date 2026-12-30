@@ -1,9 +1,14 @@
-# `ptbr-readability-q16-c17` (`ZND-25` · `v1.0.0`)
+# `ptbr-readability-q16-c17` (`ZND-25` · `v1.0.1`)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25802189.svg)](https://doi.org/10.5281/zenodo.25802189)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0009--8291--4263-A6CE39.svg)](https://orcid.org/0009-0009-8291-4263)
+[![Bitcoin Prior Art](https://img.shields.io/badge/Bitcoin%20Block-%23982298-F7931A.svg)](proof/registrarobra/README.md)
 **Deterministic Q16.16 Readability Metrics for Brazilian Public Legal Acts under Law No. 15.263/2025 in Zero-FP ISO C17 and Z3**
 
 - **Author:** R. Morbeck (Merun Labs, Brasília, DF, Brazil · ORCID: `0009-0009-8291-4263`)
 - **Preprint (EN + PT-BR, CC BY 4.0):** [`paper/ZND-25_Deterministic_PTBR_Readability_Law15263_Q16_C17_EN.pdf`](paper/ZND-25_Deterministic_PTBR_Readability_Law15263_Q16_C17_EN.pdf) and [`paper/ZND-25_Metricas_Legibilidade_Lei_15263_Q16_C17_PT-BR.pdf`](paper/ZND-25_Metricas_Legibilidade_Lei_15263_Q16_C17_PT-BR.pdf)
+- **Permanent Archival DOI (Zenodo / CERN):** [`10.5281/zenodo.25802189`](https://doi.org/10.5281/zenodo.25802189) (Concept DOI — resolves to latest version)
 - **Code License:** MIT (`LICENSE`)
 
 ## Summary of Verified Results (`2026-12-29`)

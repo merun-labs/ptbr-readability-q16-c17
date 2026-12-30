@@ -1,9 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this artifact or preprint, please cite it as below."
 title: "Deterministic Q16.16 Readability Metrics for Brazilian Public Legal Acts under Law No. 15.263/2025 in Zero-FP ISO C17 and Z3"
-version: "1.0.0"
-date-released: "2026-12-29"
+version: "1.0.1"
+date-released: "2026-12-30"
 license: "MIT"
+doi: "10.5281/zenodo.25802189"
+url: "https://doi.org/10.5281/zenodo.25802189"
 repository-code: "https://github.com/merun-labs/ptbr-readability-q16-c17"
 authors:
   - family-names: "Morbeck"

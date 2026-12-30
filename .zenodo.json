@@ -2,7 +2,7 @@
   "title": "ptbr-readability-q16-c17: Deterministic Q16.16 Readability Metrics for Brazilian Public Legal Acts under Law No. 15.263/2025 in Zero-FP ISO C17 and Z3",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "cc-by-4.0",
   "creators": [
     {
@@ -26,6 +26,11 @@
       "identifier": "https://github.com/merun-labs/ptbr-readability-q16-c17",
       "relation": "isSupplementedBy",
       "resource_type": "software"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25802189",
+      "relation": "isVersionOf",
+      "resource_type": "publication-preprint"
     }
   ]
 }
