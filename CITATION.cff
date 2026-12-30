@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this artifact or preprint, please cite it as below."
+title: "Deterministic Q16.16 Readability Metrics for Brazilian Public Legal Acts under Law No. 15.263/2025 in Zero-FP ISO C17 and Z3"
+version: "1.0.0"
+date-released: "2026-12-29"
+license: "MIT"
+repository-code: "https://github.com/merun-labs/ptbr-readability-q16-c17"
+authors:
+  - family-names: "Morbeck"
+    given-names: "R."
+    orcid: "https://orcid.org/0009-0009-8291-4263"
+    affiliation: "Merun Labs, Brasília, DF, Brazil"
+keywords:
+  - "Plain Language"
+  - "Brazilian Law 15.263/2025"
+  - "Flesch-PT Readability"
+  - "Fixed-Point Q16.16"
+  - "Zero-FP"
+  - "Z3 SMT"
+  - "ISO C17"

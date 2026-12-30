@@ -1,0 +1,9 @@
+ISA Gate v1.2 — MSVC 19.50.35729 (/O2 /std:c17 /W4 /WX /fp:precise) — src/readability_q16_tu.c
+funcs=6 text_bytes=1478 rdata_bytes=0 insns=434
+FP=0
+FMA=0
+DIV=0
+CHK=0
+ABI=0
+EVEX=0
+verdict=PASS

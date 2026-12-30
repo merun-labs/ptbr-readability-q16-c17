@@ -1,0 +1,8 @@
+Z3_VERSION=5.5.0 ELAPSED_MS=44.7
+  P1 | SAT   | Naive uint32 Q16 shift overflow    | W=68960 wraps to 224395264 in 32-bit
+  P2 | SAT   | Naive int32 Q16 product overflow   | Y/W_q16=655360 overflows int32 (prod64=3633542594560)
+  P3 | UNSAT | int64 Q16.16 non-overflow envelope | Zero int64 overflow for W/S <= 1000 and Y/W <= 20
+  P4 | UNSAT | Clamped Q16.16 output bounds       | score_q16 strictly in [-6553600, +16384000]
+  P5 | UNSAT | Readability monotonicity law       | Longer sentences or longer words never increase Flesch-PT
+  P6 | UNSAT | Law 15,263 band monotonicity       | a <= b implies band(a) <= band(b) across all 4 bands
+Z3_SUITE_PASS=6/6 (2 SAT + 4 UNSAT)

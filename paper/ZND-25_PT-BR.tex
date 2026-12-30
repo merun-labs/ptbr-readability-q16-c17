@@ -1,0 +1,149 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[ptbr]{merun_paper}
+
+\papercode{ZND-25}
+\paperversion{v1.0}
+\paperdate{29 de dezembro de 2026}
+\paperdoi{Artefato v1.0 $\cdot$ ORCID: 0009-0009-8291-4263}
+\papersubtitle{Adapta\c{c}\~ao Flesch-PT, Aritm\'etica \texttt{Q16.16} Sem Divis\~ao, Provas \texttt{Z3} de Monotonicidade e Custo Escalar Classe B}
+
+\begin{document}
+\emergencystretch=2.5em
+\setlength{\intextsep}{4pt}\setlength{\textfloatsep}{5pt}\setlength{\parskip}{3pt}
+
+\makepapertitle
+  {M\'etricas Determin\'isticas de Legibilidade em \texttt{Q16.16} sob a Lei da Linguagem Simples (15.263/2025) em ISO C17 Zero-FP e \texttt{Z3}}
+  {Linguagem Simples, Lei 15.263/2025, Legibilidade Flesch-PT, Ponto Fixo Q16.16, Zero-FP, Z3 SMT, ISO C17}
+  {Brazilian Federal Law No.\ 15.263/2025 establishes the National Plain Language Policy for public normative acts, creating demand for objective, reproducible readability auditing across government portals. Standard floating-point pipelines risk cross-compiler rounding drift at compliance band boundaries. We implement the Portuguese Flesch index (Martins et~al.) and UTF-8 PT-BR syllabification in a strictly Zero-FP, division-free ISO C17 \texttt{Q16.16} translation unit using MSB-trimmed, symmetrically rounded shift-subtract ratio evaluation. Six \texttt{Z3 5.5.0} proofs (\texttt{2 SAT + 4 UNSAT}) verify 50-digit \texttt{Decimal} constants, \texttt{int64} non-overflow, clamping, and score/band monotonicity. Over $18{,}000$ exhaustive $(W,S,Y)$ tuples, maximum absolute error versus \texttt{FP64} is \textbf{$0.000687$ Flesch points} ($\le 45\,\text{LSB}$) with \textbf{$0$ band mismatches}, separating accented UTF-8 bureaucratic clauses ($-84.98$ to $-63.89$) from plain-language rewrites ($+53.40$ to $+75.19$). Six-class \texttt{ISA Gate v1.2} certifies \textbf{\texttt{0 FP/FMA/DIV/CHK/ABI/EVEX}} on \texttt{MSVC 19.50} and \texttt{GCC 13.3.0} (\texttt{FNV-64 = 0x2edc1d9fc194fc7f}). Transparently, replacing pipelined hardware \texttt{FP64} division with MSB-trimmed restoring software division incurs an honest Class~B scalar cost ($81.17\,\text{ns}$ MSVC / $71.77\,\text{ns}$ GCC vs.\ $5.51$ / $5.31\,\text{ns}$ \texttt{FP64}, i.e.\ $0.0679\times$--$0.0740\times$), imperceptible once per document while guaranteeing bit-identical legal auditing.}
+  {A Lei Federal n\textsuperscript{o}~15.263/2025 institui a Pol\'itica Nacional de Linguagem Simples para atos p\'ublicos, exigindo auditoria objetiva e reproduz\'ivel de legibilidade em portais governamentais. Implementa\c{c}\~oes em ponto flutuante est\~ao sujeitas \`a deriva de arredondamento nas fronteiras de faixa. Implementamos o \'indice Flesch adaptado ao portugu\^es (Martins et~al.) com silabifica\c{c}\~ao UTF-8 PT-BR em unidade ISO C17 \texttt{Q16.16} estritamente Zero-FP e sem divis\~ao em hardware, via raz\~ao restauradora podada pelo MSB com arredondamento sim\'etrico. Seis provas \texttt{Z3 5.5.0} (\texttt{2 SAT + 4 UNSAT}) validam constantes \texttt{Decimal} de 50 d\'igitos, aus\^encia de estouro \texttt{int64}, satura\c{c}\~ao e monotonicidade de escore e faixa. Sobre $18.000$ tuplas $(W,S,Y)$, o erro m\'aximo frente a \texttt{FP64} \'e \textbf{$0{,}000687$ pontos Flesch} ($\le 45\,\text{LSB}$) com \textbf{$0$ diverg\^encias de faixa}, separando trechos herm\'eticos acentuados em UTF-8 ($-84{,}98$ a $-63{,}89$) de reescritas em linguagem simples ($+53{,}40$ a $+75{,}19$). O \texttt{ISA Gate v1.2} certifica \textbf{\texttt{0 FP/FMA/DIV/CHK/ABI/EVEX}} em \texttt{MSVC 19.50} e \texttt{GCC 13.3.0} (\texttt{FNV-64 = 0x2edc1d9fc194fc7f}). Reportamos com transpar\^encia o compromisso escalar Classe~B: o divisor restaurador podado pelo MSB sem \texttt{FP} nem \texttt{DIV} custa $81{,}17\,\text{ns}$ (MSVC) / $71{,}77\,\text{ns}$ (GCC) contra $5{,}51$ / $5{,}31\,\text{ns}$ em \texttt{FP64} ($0{,}0679\times$--$0{,}0740\times$), desprez\'ivel por documento em troca de paridade bit a bit.}
+  {Licenciado sob CC BY 4.0. Artefato complementar MIT em C17 + Z3 e edi\c{c}\~ao EN no mesmo reposit\'orio: \url{https://github.com/merun-labs/ptbr-readability-q16-c17}.}
+
+\section{Introdu\c{c}\~ao e Formula\c{c}\~ao do Problema}
+A Lei Federal n\textsuperscript{o}~15.263/2025~\cite{lei15263} determina que \'org\~aos p\'ublicos redijam atos, editais e comunicados em linguagem simples. Auditorias automatizadas recorrem frequentemente \`a adapta\c{c}\~ao do \'indice Flesch para o portugu\^es calibrada por Martins et~al.~\cite{martins1996readability}: $F_{\text{PT}} = 248{,}835 - 1{,}015(W/S) - 84{,}6(Y/W)$, sendo $W$ palavras, $S$ frases e $Y$ s\'ilabas. Para assegurar classifica\c{c}\~ao id\^entica entre servidores, portais e dispositivos sem depender de FPU ou \texttt{libm}~\cite{morbeck2026znd06,morbeck2026znd12}, formulamos um n\'ucleo ISO C17 \texttt{Q16.16} sem divis\~ao em hardware e medimos sua fronteira exata de precis\~ao e lat\^encia.
+
+\section{Projeto Determin\'istico ISO C17 Zero-FP e Provas \texttt{Z3 5.5.0}}
+\label{sec:design}
+A TU isolada (\texttt{src/readability\_q16\_tu.c}) codifica $C_0 = \operatorname{round}(248{,}835 \cdot 2^{16}) = 16.307.651$, $C_1 = 66.519$ e $C_2 = 5.544.346$ (verificados em \texttt{Decimal} de 50 d\'igitos). As raz\~oes $\operatorname{round}((W \ll 16)/S)$ e $\operatorname{round}((Y \ll 16)/W)$ s\~ao calculadas por um la\c{c}o restaurador podado pelo bit mais significativo (\texttt{rd\_udiv\_q16\_nodiv}, eliminando zeros \`a esquerda sem extens\~oes de compilador e arredondando o resto final), garantindo zero instru\c{c}\~oes \texttt{DIV} em hardware. Os produtos rodam em \texttt{int64\_t} com arredondamento sim\'etrico ($+2^{15} \gg 16$), satura\c{c}\~ao em $[-100;\,+250]$ e as quatro faixas de Martins et~al.\ ($<25$, $[25;\,50)$, $[50;\,75)$, $\ge 75$). A varredura UTF-8 valida bytes de continua\c{c}\~ao (\texttt{0xC3 0x80..0xBF}) para todas as vogais acentuadas do portugu\^es e cedilha sem aloca\c{c}\~ao.
+
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
+\centering
+\refstepcounter{table}\label{tab:z3}
+{\footnotesize\textbf{Tabela~\thetable:} Su\'ite de verifica\c{c}\~ao formal \texttt{Z3 5.5.0} (\texttt{verify\_readability\_z3.py}): \texttt{2 SAT + 4 UNSAT} em $44{,}7\,\text{ms}$~\cite{demoura2008z3}.\par}
+\vspace{2pt}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{6.3cm}@{}}
+\toprule
+\# & Teorema / Defeito & Estado & Testemunha Concreta ou Invariante Provado \\
+\midrule
+P1 & Desloc.\ \texttt{uint32} ing\^enuo & \texttt{SAT} & $W{=}68.960$ estoura para $224.395.264$ em 32 bits \\
+P2 & Produto \texttt{int32} ing\^enuo & \texttt{SAT} & $Y/W_{q16}{=}655.360$ estoura \texttt{int32} \\
+P3 & Envelope sem estouro \texttt{int64} & \texttt{UNSAT} & Zero estouro \texttt{int64} p/ $W/S\le 1.000$, $Y/W\le 20$ \\
+P4 & Cotas de sa\'ida saturada & \texttt{UNSAT} & \texttt{score\_q16} em $[-6.553.600;\,+16.384.000]$ \\
+P5 & Monotonicidade de $F_{\text{PT}}$ & \texttt{UNSAT} & Maior $W/S$ ou $Y/W$ nunca aumenta a legibilidade \\
+P6 & Monotonicidade de faixas & \texttt{UNSAT} & $a \le b \Rightarrow \text{faixa}(a) \le \text{faixa}(b)$ nas 4 faixas \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\par\smallskip
+
+\noindent\textbf{\texttt{ISA Gate v1.2} Est\'atico de Seis Classes e Paridade Bit a Bit Inter-SO.} A compila\c{c}\~ao da unidade de tradu\c{c}\~ao isolada (\path{src/readability_q16_tu.c}) sob \texttt{MSVC 19.50} (\texttt{/O2 /std:c17 /W4 /WX /fp:precise}) e \texttt{GCC 13.3.0} (\texttt{-O2 -std=c17 -Wall -Wextra -Werror -ffp-contract=off}) concluiu com zero avisos e passou na auditoria est\'atica de seis classes~\cite{morbeck2026znd06} (\texttt{dumpbin /disasm} e \texttt{objdump -d -M intel}): \textbf{\texttt{0 FP / 0 FMA / 0 DIV / 0 CHK / 0 EVEX}} em ambos os compiladores ($n_{\mathrm{ABI}}=0/0$; pegada total \texttt{.text} nas 6 fun\c{c}\~oes C (5 s\'imbolos ELF ap\'os \emph{inlining} no GCC): $1.478\,\text{B}$ MSVC, $1.521\,\text{B}$ GCC; $0$ aloca\c{c}\~oes de \emph{heap} na TU). Entre Windows~11 e Linux~WSL2 no mesmo sil\'icio AMD Zen~2, todos os autotestes adversariais/\emph{fuzz} \texttt{L2} passaram e o resumo determin\'istico coincidiu bit a bit (\texttt{FNV-64} \path{0x2edc1d9fc194fc7f}).
+
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
+\centering
+\refstepcounter{table}\label{tab:docs}
+{\footnotesize\textbf{Tabela~\thetable:} Pares normativos UTF-8 PT-BR (Herm\'etico vs.\ Linguagem Simples, Lei n\textsuperscript{o}~15.263/2025): \texttt{Q16.16} vs.\ \texttt{FP64}.\par}
+\vspace{2pt}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Par / Registro & $W$ & $S$ & $Y$ & Escore \texttt{Q16.16} & Ref.\ \texttt{FP64} & Faixa \\
+\midrule
+Doc 1 (Decreto herm\'etico) & 38 & 1 & 131 & $-81{,}3827$ & $-81{,}3824$ & 0 (Muito Dif\'icil) \\
+Doc 2 (Linguagem simples) & 29 & 4 & 57 & $+75{,}1937$ & $+75{,}1935$ & 3 (Muito F\'acil) \\
+Doc 3 (Indeferimento) & 26 & 1 & 88 & $-63{,}8933$ & $-63{,}8935$ & 0 (Muito Dif\'icil) \\
+Doc 4 (Linguagem simples) & 34 & 3 & 68 & $+68{,}1317$ & $+68{,}1317$ & 2 (F\'acil) \\
+Doc 5 (Regra t\'ecnica) & 22 & 1 & 81 & $-84{,}9773$ & $-84{,}9768$ & 0 (Muito Dif\'icil) \\
+Doc 6 (Linguagem simples) & 27 & 2 & 58 & $+53{,}3992$ & $+53{,}3992$ & 2 (F\'acil) \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\par\smallskip
+
+\section{Avalia\c{c}\~ao ABBA Inter-SO e An\'alise Microarquitetural}
+\label{sec:eval}
+Sobre $18.000$ tuplas exaustivas $(W,S,Y)$ (com classifica\c{c}\~ao de faixa verificada em cada tupla) e \texttt{10.000/10.000} fluxos UTF-8 malformados de \emph{fuzzing} \texttt{L2}, \texttt{rd\_flesch\_pt\_q16} acompanhou \texttt{FP64} dentro de $0{,}000687$ pontos Flesch ($\le 45\,\text{LSB}$ na escala $2^{-16}$) com \textbf{$0$ diverg\^encias de faixa}, pontuando com exatid\~ao os seis atos normativos acentuados em UTF-8 (Tabela~\ref{tab:docs}). No microbenchmark ABBA ($2.048$ tuplas $\times 200$ passagens, $r=15$, N\'ucleo~2), reportamos um \textbf{limite estrutural Classe~B honesto} restrito \`a divis\~ao restauradora sem ROM sob bloqueio simult\^aneo \texttt{0-FP} e \texttt{0-DIV}: dois la\c{c}os seriais podados pelo MSB ($\approx 45$ est\'agios ativos totais) levam $81{,}17\,\text{ns}$ (MSVC) / $71{,}77\,\text{ns}$ (GCC) frente a \texttt{divsd} em pipeline a $5{,}51$ / $5{,}31\,\text{ns}$ ($0{,}0679\times$ / $0{,}0740\times$, $\text{rIQR} \le 1{,}58\%$). Mesmo sem acelera\c{c}\~ao em ROM, $<0{,}09\,\mu\text{s}$ executado uma \'unica vez por documento ap\'os varrer kilobytes de texto UTF-8 \'e impercept\'ivel.
+
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
+\centering
+\refstepcounter{table}\label{tab:abba}
+{\footnotesize\textbf{Tabela~\thetable:} Avalia\c{c}\~ao pareada ABBA inter-SO ($r{=}15$, N\'ucleo~2, AMD Ryzen 9 3950X Zen~2; Wilcoxon exato $2^{15}$ $p{=}6{,}10\times 10^{-5}$, $|\delta|{=}1{,}00$).\par}
+\vspace{2pt}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Compilador / SO & Base \texttt{p50} & Cand \texttt{p50} & Cand \texttt{max} & Raz\~ao Med. & IC 95\% Boot. & rIQR & \texttt{.text} (B) \\
+\midrule
+\texttt{MSVC 19.50} (Win 11) & $5{,}51$ & $81{,}17$ & $84{,}55$ & \textbf{$0{,}0679\times$} & $[0{,}0674;\,0{,}0682]$ & $1{,}27\%$ & $1.478$ \\
+\texttt{GCC 13.3.0} (WSL2) & $5{,}31$ & $71{,}77$ & $72{,}30$ & \textbf{$0{,}0740\times$} & $[0{,}0737;\,0{,}0746]$ & $1{,}58\%$ & $1.521$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\par\smallskip
+
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
+\centering
+\resizebox{0.96\linewidth}{!}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[font=\footnotesize\bfseries,anchor=west] at (0,35.0) {Lat\^encia Mediana ABBA Inter-SO (ns/escore, menor \'e melhor; AMD Zen~2, $r=15$)};
+  \draw[gray!60,thin] (0,6) -- (110,6);
+  \draw[gray!60,thin] (0,6) -- (0,30);
+  \fill[gray!65!black] (12,6) rectangle (28,7.46);
+  \node[font=\scriptsize,anchor=south] at (20,7.86) {5,51};
+  \fill[blue!65!black] (31,6) rectangle (47,27.5);
+  \node[font=\scriptsize,anchor=south] at (39,27.9) {81,17};
+  \node[font=\scriptsize,anchor=north] at (29.5,5.2) {MSVC 19.50 (Win 11)};
+
+  \fill[gray!65!black] (64,6) rectangle (80,7.41);
+  \node[font=\scriptsize,anchor=south] at (72,7.81) {5,31};
+  \fill[teal!70!black] (82,6) rectangle (98,25.01);
+  \node[font=\scriptsize,anchor=south] at (90,25.41) {71,77};
+  \node[font=\scriptsize,anchor=north] at (81.0,5.2) {GCC 13.3.0 (WSL2)};
+
+  \fill[gray!65!black] (113,25) rectangle (117,28); \node[font=\scriptsize,anchor=west] at (118,26.5) {Refer\^encia};
+  \fill[blue!65!black] (113,19) rectangle (117,22); \node[font=\scriptsize,anchor=west] at (118,20.5) {Zero-FP C17 (MSVC)};
+  \fill[teal!70!black] (113,13) rectangle (117,16); \node[font=\scriptsize,anchor=west] at (118,14.5) {Zero-FP C17 (GCC)};
+\end{tikzpicture}}
+\vspace{1pt}
+\refstepcounter{figure}\label{fig:abba}
+{\footnotesize\textbf{Figura~\thefigure:} Lat\^encia mediana pareada (ns/escore) comparando a refer\^encia frente \`a TU ISO C17 Zero-FP isolada nos dois compiladores.\par}
+\end{minipage}
+\par\smallskip
+
+\section{Trabalhos Relacionados, Amea\c{c}as \`a Validade e Artefato}
+\noindent\textbf{Trabalhos Relacionados.} Flesch~\cite{flesch1948new} prop\^os a f\'ormula original em ingl\^es, recalibrada para o portugu\^es brasileiro por Martins et~al.~\cite{martins1996readability}. A Lei Federal n\textsuperscript{o}~15.263/2025~\cite{lei15263} elevou a linguagem simples a diretriz legal nacional. Este trabalho estende a aritm\'etica \texttt{Q16.16} formalmente verificada~\cite{morbeck2026znd12} \`a auditoria de legibilidade legal sem FPU nem divis\~ao em hardware.
+
+\noindent\textbf{Amea\c{c}as \`a Validade.}
+\textbf{Construto:} As medidas avaliam lat\^encia determin\'istica em mem\'oria, caudas de pior bloco (\texttt{max}), paridade bit a bit e invariantes SMT, n\~ao E/S de disco ou rede.
+\textbf{Interna:} Ru\'ido DPC/DVFS do Windows e sobrecarga do rel\'ogio virtualizado no WSL2 s\~ao controlados por intercala\c{c}\~ao palindr\^omica ABBA ($r=15$), afinidade ao N\'ucleo~2, janelas de lote dimensionadas e barreiras anti-DCE~\cite{hoefler2015scientific,morbeck2026znd01,morbeck2026znd03}.
+\textbf{Externa:} Ambos os compiladores executaram sobre AMD Zen~2 x86-64; lat\^encias escalares em ARM64/RISC-V podem variar mantendo-se id\^entica a paridade inteira pela sem\^antica ISO C17.
+\textbf{Conclus\~ao:} ICs Bootstrap n\~ao param\'etricos ($B=4.000$), valores-$p$ exatos ($2^{15}$) de Wilcoxon sobre $\ln(B_i/C_i)$ e $\delta$ de Cliff dispensam hip\'oteses gaussianas; todos os compromissos (inclusive custos escalares de divis\~ao Classe~B) s\~ao relatados integralmente.
+
+{\raggedright\noindent\textbf{Ap\^endice de Artefato (AEC).} Reposit\'orio MIT: \url{https://github.com/merun-labs/ptbr-readability-q16-c17}. Cont\'em \path{src/readability_q16_tu.c}, \path{src/bench_readability.c}, \path{verify_readability_z3.py}, \path{Makefile}, \path{build_msvc.bat} e logs est\'aticos/estat\'isticos em \path{results/}. A reprodu\c{c}\~ao em comando \'unico (\texttt{make test} no Linux, \path{build_msvc.bat} no Windows; requer \texttt{z3-solver}) conclui em $< 30\,\text{s}$, verificando os seis teoremas \texttt{Z3} (Tabela~\ref{tab:z3}), os autotestes adversariais/\emph{fuzz} \texttt{L2}, os $15$ pares ABBA das Tabelas~2--3 e da Figura~\ref{fig:abba}, e a paridade \texttt{FNV-64} (\path{0x2edc1d9fc194fc7f}).\par}
+
+\begin{thebibliography}{9}
+\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{demoura2008z3} L.~de~Moura e N.~Bj{\o}rner, ``Z3: An Efficient SMT Solver'', em \emph{Proc.\ TACAS}, LNCS 4963, pp.~337--340, 2008.
+\bibitem{hoefler2015scientific} T.~Hoefler e R.~Belli, ``Scientific Benchmarking of Parallel Computing Systems: Twelve Ways to Tell the Masses When Reporting Performance Results'', em \emph{Proc.\ ACM/IEEE SC15}, pp.~1--12, 2015.
+\bibitem{morbeck2026znd01} R.~Morbeck, ``Um Protocolo Adversarial de Auditoria de Benchmarks para Sistemas C/SIMD de Baixo N\'ivel'', Merun Labs, Preprint T\'ecnico ZND-01, 2026. DOI: \href{https://doi.org/10.5281/zenodo.25294442}{\texttt{10.5281/zenodo.25294442}}.
+\bibitem{morbeck2026znd03} R.~Morbeck, ``Reprodutibilidade Estat\'istica sob Ru\'ido de Escalonador: Afinidade de N\'ucleo, Caudas (p50/p99 vs.\ IQR) e Colapso Param\'etrico entre Windows e Linux'', Merun Labs, Preprint T\'ecnico ZND-03, 2026. DOI: \href{https://doi.org/10.5281/zenodo.25305914}{\texttt{10.5281/zenodo.25305914}}.
+\bibitem{morbeck2026znd06} R.~Morbeck, ``Port\~oes Est\'aticos de Assembly (ISA Gates) para Reprodutibilidade Bit-Exata em Bibliotecas C17 Zero-FP'', Merun Labs, Preprint T\'ecnico ZND-06, 2026. DOI: \href{https://doi.org/10.5281/zenodo.25294687}{\texttt{10.5281/zenodo.25294687}}.
+\bibitem{morbeck2026znd12} R.~Morbeck, ``Aritm\'etica de Ponto Fixo Saturante Q16.16 Formalmente Verificada em ISO C17 com Provas Z3'', Merun Labs, Preprint T\'ecnico ZND-12, 2026. DOI: \href{https://doi.org/10.5281/zenodo.25305937}{\texttt{10.5281/zenodo.25305937}}.
+\bibitem{flesch1948new} R.~Flesch, ``A New Readability Yardstick'', \emph{Journal of Applied Psychology}, vol.~32, n.~3, pp.~221--233, 1948.
+\bibitem{martins1996readability} T.~B.~F.~Martins, C.~M.~Ghiraldelo, M.~G.~V.~Nunes e O.~N.~Oliveira~Jr., ``Readability Formulas Applied to Textbooks in Brazilian Portuguese'', \emph{Notas do ICMSC-USP, S\'erie Computa\c{c}\~ao}, n.~28, S\~ao Carlos, USP, 1996.
+\bibitem{lei15263} Brasil, ``Lei n\textsuperscript{o}~15.263, de 14 de novembro de 2025 (Pol\'itica Nacional de Linguagem Simples)'', \emph{Di\'ario Oficial da Uni\~ao}, 17 nov.\ 2025.
+\end{thebibliography}
+\end{document}

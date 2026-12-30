@@ -1,0 +1,107 @@
+{
+  "code": "ZND-25",
+  "slug": "ptbr-readability-q16-c17",
+  "z3_lines": [
+    "Z3_VERSION=5.5.0 ELAPSED_MS=44.7",
+    "  P1 | SAT   | Naive uint32 Q16 shift overflow    | W=68960 wraps to 224395264 in 32-bit",
+    "  P2 | SAT   | Naive int32 Q16 product overflow   | Y/W_q16=655360 overflows int32 (prod64=3633542594560)",
+    "  P3 | UNSAT | int64 Q16.16 non-overflow envelope | Zero int64 overflow for W/S <= 1000 and Y/W <= 20",
+    "  P4 | UNSAT | Clamped Q16.16 output bounds       | score_q16 strictly in [-6553600, +16384000]",
+    "  P5 | UNSAT | Readability monotonicity law       | Longer sentences or longer words never increase Flesch-PT",
+    "  P6 | UNSAT | Law 15,263 band monotonicity       | a <= b implies band(a) <= band(b) across all 4 bands",
+    "Z3_SUITE_PASS=6/6 (2 SAT + 4 UNSAT)"
+  ],
+  "msvc": {
+    "fnv64": "0x2edc1d9fc194fc7f",
+    "text_bytes": 1478,
+    "rdata_bytes": 0,
+    "funcs": 6,
+    "isa": {
+      "FP": 0,
+      "FMA": 0,
+      "DIV": 0,
+      "CHK": 0,
+      "ABI": 0,
+      "EVEX": 0,
+      "INSNS": 434
+    },
+    "meta": [
+      "UTF8_NULL_GUARDS=2/2 FUZZ_L2=10000/10000",
+      "DOC 1 | W=38 S=1 Y=131 | Q16=-81.3827 FP64=-81.3824 err=0.000337 band=0",
+      "DOC 2 | W=29 S=4 Y= 57 | Q16=75.1937 FP64=75.1935 err=0.000173 band=3",
+      "DOC 3 | W=26 S=1 Y= 88 | Q16=-63.8933 FP64=-63.8935 err=0.000197 band=0",
+      "DOC 4 | W=34 S=3 Y= 68 | Q16=68.1317 FP64=68.1317 err=0.000001 band=2",
+      "DOC 5 | W=22 S=1 Y= 81 | Q16=-84.9773 FP64=-84.9768 err=0.000477 band=0",
+      "DOC 6 | W=27 S=2 Y= 58 | Q16=53.3992 FP64=53.3992 err=0.000049 band=2",
+      "GRID_AUDIT n=18000 max_err=0.000687 max_lsb=45 band_mismatches=0 fnv64=0x2edc1d9fc194fc7f"
+    ],
+    "stats": {
+      "n": 15,
+      "base_med_ns": 5.51,
+      "base_p95_ns": 5.79,
+      "base_max_ns": 5.79,
+      "cand_med_ns": 81.17,
+      "cand_p95_ns": 84.55,
+      "cand_max_ns": 84.55,
+      "cand_riqr_pct": 0.7268695330787104,
+      "base_riqr_pct": 1.2704174228675027,
+      "speedup_med": 0.06794554455445545,
+      "ratio_min": 0.06469544648137197,
+      "ratio_max": 0.07098197866862818,
+      "riqr_pct": 1.2669833510535549,
+      "ci95_lo": 0.06737152692402262,
+      "ci95_hi": 0.06823238566131025,
+      "pos": 0,
+      "neg": 15,
+      "cliff_delta": -1.0,
+      "wilcoxon_w_pos": 0,
+      "p_exact": 6.103515625e-05
+    }
+  },
+  "gcc": {
+    "fnv64": "0x2edc1d9fc194fc7f",
+    "text_bytes": 1521,
+    "funcs": 5,
+    "isa": {
+      "FP": 0,
+      "FMA": 0,
+      "DIV": 0,
+      "CHK": 0,
+      "ABI": 0,
+      "EVEX": 0,
+      "INSNS": 351
+    },
+    "meta": [
+      "UTF8_NULL_GUARDS=2/2 FUZZ_L2=10000/10000",
+      "DOC 1 | W=38 S=1 Y=131 | Q16=-81.3827 FP64=-81.3824 err=0.000337 band=0",
+      "DOC 2 | W=29 S=4 Y= 57 | Q16=75.1937 FP64=75.1935 err=0.000173 band=3",
+      "DOC 3 | W=26 S=1 Y= 88 | Q16=-63.8933 FP64=-63.8935 err=0.000197 band=0",
+      "DOC 4 | W=34 S=3 Y= 68 | Q16=68.1317 FP64=68.1317 err=0.000001 band=2",
+      "DOC 5 | W=22 S=1 Y= 81 | Q16=-84.9773 FP64=-84.9768 err=0.000477 band=0",
+      "DOC 6 | W=27 S=2 Y= 58 | Q16=53.3992 FP64=53.3992 err=0.000049 band=2",
+      "GRID_AUDIT n=18000 max_err=0.000687 max_lsb=45 band_mismatches=0 fnv64=0x2edc1d9fc194fc7f"
+    ],
+    "stats": {
+      "n": 15,
+      "base_med_ns": 5.31,
+      "base_p95_ns": 5.65,
+      "base_max_ns": 5.65,
+      "cand_med_ns": 71.77,
+      "cand_p95_ns": 72.3,
+      "cand_max_ns": 72.3,
+      "cand_riqr_pct": 0.5434025358785016,
+      "base_riqr_pct": 1.6949152542373023,
+      "speedup_med": 0.0739972337482711,
+      "ratio_min": 0.07283657206766392,
+      "ratio_max": 0.078559510567297,
+      "riqr_pct": 1.5822908863882355,
+      "ci95_lo": 0.07366662024787633,
+      "ci95_hi": 0.07459986082115519,
+      "pos": 0,
+      "neg": 15,
+      "cliff_delta": -1.0,
+      "wilcoxon_w_pos": 0,
+      "p_exact": 6.103515625e-05
+    }
+  }
+}

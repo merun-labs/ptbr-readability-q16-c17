@@ -1,0 +1,31 @@
+{
+  "title": "ptbr-readability-q16-c17: Deterministic Q16.16 Readability Metrics for Brazilian Public Legal Acts under Law No. 15.263/2025 in Zero-FP ISO C17 and Z3",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Morbeck, R.",
+      "affiliation": "Merun Labs, Brasília, DF, Brazil",
+      "orcid": "0009-0009-8291-4263"
+    }
+  ],
+  "keywords": [
+    "Plain Language",
+    "Brazilian Law 15.263/2025",
+    "Flesch-PT Readability",
+    "Fixed-Point Q16.16",
+    "Zero-FP",
+    "Z3 SMT",
+    "ISO C17"
+  ],
+  "description": "Brazilian Federal Law No. 15.263/2025 establishes the National Plain Language Policy for public acts, demanding objective, auditable readability scoring across government portals. Floating-point implementations suffer cross-compiler rounding drift near band thresholds. We present a strictly Zero-FP, division-free ISO C17 Q16.16 implementation of the Martins et al. Flesch-PT index with UTF-8 Portuguese syllabification and MSB-trimmed symmetrically rounded shift-subtract ratio computation. Six Z3 5.5.0 proofs (2 SAT + 4 UNSAT) discharge int64 non-overflow, output clamping, and readability/band monotonicity. Exhaustive verification over 18,000 (W,S,Y) tuples confirms max absolute error 0.000687 Flesch points and 0 band mismatches, separating accented UTF-8 bureaucratic clauses (-84.98 to -63.89) from plain-language rewrites (+53.40 to +75.19). Six-class ISA Gate v1.2 certifies 0 FP/FMA/DIV/CHK/ABI/EVEX on MSVC 19.50 and GCC 13.3.0 with bit-exact parity (0x2edc1d9fc194fc7f). We transparently report a Class-B scalar trade-off: MSB-trimmed software division without hardware FP or DIV costs 81.17 ns (MSVC) / 71.77 ns (GCC) per score versus 5.51 / 5.31 ns in FP64 (0.0679x / 0.0740x), negligible per document in exchange for guaranteed bit-exactness.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/merun-labs/ptbr-readability-q16-c17",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}
